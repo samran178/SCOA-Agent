@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SCOA: Supply Chain Optimizer Agent"
+version = "1.0.0"
+id = "artifacts/scoa-dashboard"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23095
+
+[services.development]
+run = "pnpm --filter @workspace/scoa-dashboard run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/scoa-dashboard", "run", "build" ]
+publicDir = "artifacts/scoa-dashboard/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23095"
+BASE_PATH = "/"
